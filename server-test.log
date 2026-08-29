@@ -1,0 +1,9 @@
+﻿node : [THERMA] WARNING: gemini.txt is missing or empty. Zoe will run in local intelligence mode.
+At line:1 char:71
++ ... en Crown\Music\THERMA'; $env:PORT='4310'; node server.js 2>&1 | Out-F ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([THERMA] WARNIN...elligence mode.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Γùë THERMA backend running at http://localhost:4310
+  FortyGuard: demo-first configuration

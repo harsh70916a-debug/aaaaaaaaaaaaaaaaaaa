@@ -1,0 +1,25 @@
+=== ANALYSIS OF buildReport CRASH POINTS ===
+
+svgBarChart: uses Math.max(...items.map((i) => i.value))
+  If items have undefined value, Math.max gets NaN
+  But NaN || 1 = 1 (NaN is falsy)
+  h = Math.max(2, it.value / (max||1) * ih)
+  If it.value is undefined: h = Math.max(2, NaN * ih) = Math.max(2, NaN) = 2
+  So svgBarChart should not crash
+
+Asset rendering: a.tempC != null ? ... : '—'
+  Guarded with != null check
+  a.risk ? ... : ... guarded too
+
+recommendations: recs.map: if recs has elements but r.priority is undefined, esc(undefined) = 'undefined'
+  Not a crash, just ugly output
+
+cur.heatIndexC.toFixed(1) guarded by cur.heatIndexC != null
+
+stats.mean != null ? ... : 'Unavailable' guarded
+
+=== CONCLUSION: buildReport appears very defensive
+Most errors would come from unexpected context SHAPE, not from individual property accesses
+
+Most likely root cause: The ctx sent from frontend does not have the expected shape
+or is missing properties that buildReport depends on

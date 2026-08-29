@@ -1,0 +1,15 @@
+﻿node : [THERMA] WARNING: gemini.txt is missing or empty. Zoe will run in local intelligence mode.
+At line:1 char:71
++ ... en Crown\Music\THERMA'; $env:PORT='4317'; node server.js 2>&1 | Out-F ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([THERMA] WARNIN...elligence mode.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Γùë THERMA backend running at http://localhost:4317
+  FortyGuard: demo-first configuration
+[THERMA] unhandled error: TypeError: demo.demoHeatmap is not a function
+    at C:\Users\Broken Crown\Music\THERMA\backend\services\context.js:176:34
+    at Object.memoized (C:\Users\Broken Crown\Music\THERMA\backend\services\cache.js:22:26)
+    at Object.loadHeatmapLayer (C:\Users\Broken Crown\Music\THERMA\backend\services\context.js:175:18)
+    at C:\Users\Broken Crown\Music\THERMA\backend\api.js:124:35
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
